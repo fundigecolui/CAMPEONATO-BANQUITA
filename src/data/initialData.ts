@@ -61,7 +61,7 @@ export const INITIAL_TEAMS: Team[] = [
     badgeText: 'text-white',
     badgeBorder: 'border-zinc-700',
     secondaryColor: '#09090b',
-    delegate: 'RUSBELL VILLALBA',
+    delegate: 'RIGOBERTO LOZANO',
   },
   {
     id: 'NARANJA',

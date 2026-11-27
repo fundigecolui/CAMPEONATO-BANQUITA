@@ -63,8 +63,8 @@ const getInitialDataForEdition = (editionId: string) => {
       goals: GOALS_2026_2,
       matches: MATCHES_2026_2,
       currentFecha: 11,
-      maxUnlockedFecha: 14,
-      v: 127,
+      maxUnlockedFecha: 38,
+      v: 130,
     };
   }
   if (editionId === '2026-1') {
@@ -158,22 +158,44 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (!parsed.v || parsed.v < defaults.v) {
+          const preserveRecentData = selectedEditionId === '2026-2' && parsed.v >= 127;
+          const existingPlayers: Player[] = preserveRecentData && Array.isArray(parsed.players) ? parsed.players : defaults.players;
+          const updatedExistingPlayers = preserveRecentData
+            ? existingPlayers.map((ep) => {
+                if (parsed.v < 130 && (ep.id === 466 || ep.id === 467 || ep.id === 468)) {
+                  const updated = defaults.players.find((dp) => dp.id === ep.id);
+                  return updated ? { ...ep, dorsal: updated.dorsal } : ep;
+                }
+                return ep;
+              })
+            : defaults.players;
+          const missingDefaultPlayers = defaults.players.filter(
+            (dp) => !updatedExistingPlayers.some((ep) => ep.id === dp.id)
+          );
+          const nextPlayers = preserveRecentData
+            ? [...updatedExistingPlayers, ...missingDefaultPlayers]
+            : defaults.players;
+          const nextCards = preserveRecentData && parsed.cards ? parsed.cards : defaults.cards;
+          const nextGoals = preserveRecentData && parsed.goals ? parsed.goals : defaults.goals;
+          const nextMatches = preserveRecentData && parsed.matches && parsed.matches.length >= defaults.matches.length ? parsed.matches : defaults.matches;
+          const nextCurrentFecha = preserveRecentData && parsed.currentFecha ? parsed.currentFecha : defaults.currentFecha;
+
           setTeams(INITIAL_TEAMS);
-          setPlayers(defaults.players);
-          setCards(defaults.cards);
-          setGoals(defaults.goals);
-          setMatches(defaults.matches);
-          setCurrentFecha(defaults.currentFecha);
+          setPlayers(nextPlayers);
+          setCards(nextCards);
+          setGoals(nextGoals);
+          setMatches(nextMatches);
+          setCurrentFecha(nextCurrentFecha);
           setMaxUnlockedFecha(defaults.maxUnlockedFecha);
           setIsEditMode(false);
           try {
             localStorage.removeItem(STORAGE_KEY);
             localStorage.setItem(key, JSON.stringify({
-              players: defaults.players,
-              cards: defaults.cards,
-              goals: defaults.goals,
-              matches: defaults.matches,
-              currentFecha: defaults.currentFecha,
+              players: nextPlayers,
+              cards: nextCards,
+              goals: nextGoals,
+              matches: nextMatches,
+              currentFecha: nextCurrentFecha,
               maxUnlockedFecha: defaults.maxUnlockedFecha,
               isEditMode: false,
               v: defaults.v,
@@ -281,7 +303,7 @@ export default function App() {
       channel.postMessage({ ...dataToSave, selectedEditionId });
       channel.close();
     }
-  }, [players, cards, goals, matches, currentFecha, isEditMode, selectedEditionId]);
+  }, [players, cards, goals, matches, currentFecha, maxUnlockedFecha, isEditMode, selectedEditionId]);
 
   const handleAddNewEdition = () => {
     setIsCreateEditionOpen(true);
@@ -308,6 +330,7 @@ export default function App() {
     setGoals([]);
     setMatches(generateAllTournamentMatches(INITIAL_MATCHES));
     setCurrentFecha(1);
+    setMaxUnlockedFecha(38);
   };
 
   // Real-Time Computations Engine

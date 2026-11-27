@@ -31,6 +31,7 @@ export const PLAYERS_2026_2: Player[] = [
   { id: 422, dorsal: 6, name: 'MANUEL PEÑA', teamId: 'NEGRO' },
   { id: 423, dorsal: 5, name: 'HUGO MERCADO', teamId: 'NEGRO' },
   { id: 424, dorsal: 17, name: 'ALBERTO BUSTOS', teamId: 'NEGRO' },
+  { id: 467, dorsal: 7, name: 'JHON ARROYO', teamId: 'NEGRO' },
 
   // 4. NARANJA
   { id: 425, dorsal: 8, name: 'DIEGO LOPEZ', teamId: 'NARANJA' },
@@ -41,6 +42,7 @@ export const PLAYERS_2026_2: Player[] = [
   { id: 430, dorsal: 12, name: 'ALBEIRO OJEDA', teamId: 'NARANJA' },
   { id: 431, dorsal: 4, name: 'EDUAR MONTIEL', teamId: 'NARANJA' },
   { id: 432, dorsal: 5, name: 'JOSE ARROYO', teamId: 'NARANJA' },
+  { id: 466, dorsal: 56, name: 'CARLOS RIVERO', teamId: 'NARANJA' },
 
   // 5. RAYADO
   { id: 433, dorsal: 10, name: 'DAMIAN MORENO', teamId: 'RAYADO' },
@@ -72,6 +74,7 @@ export const PLAYERS_2026_2: Player[] = [
   { id: 454, dorsal: 17, name: 'HECTOR VERGARA', teamId: 'AMARILLO' },
   { id: 455, dorsal: 4, name: 'BERNARDO GALVIS', teamId: 'AMARILLO' },
   { id: 456, dorsal: 19, name: 'EDGARDO PACHECO', teamId: 'AMARILLO' },
+  { id: 468, dorsal: 17, name: 'ROBERT VILLALBA', teamId: 'AMARILLO' },
 
   // 8. BLANCO
   { id: 457, dorsal: 20, name: 'DONALDO MORALES', teamId: 'BLANCO' },
