@@ -62,9 +62,9 @@ const getInitialDataForEdition = (editionId: string) => {
       cards: CARDS_2026_2,
       goals: GOALS_2026_2,
       matches: MATCHES_2026_2,
-      currentFecha: 11,
+      currentFecha: 33,
       maxUnlockedFecha: 38,
-      v: 130,
+      v: 135,
     };
   }
   if (editionId === '2026-1') {
@@ -158,27 +158,11 @@ export default function App() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (!parsed.v || parsed.v < defaults.v) {
-          const preserveRecentData = selectedEditionId === '2026-2' && parsed.v >= 127;
-          const existingPlayers: Player[] = preserveRecentData && Array.isArray(parsed.players) ? parsed.players : defaults.players;
-          const updatedExistingPlayers = preserveRecentData
-            ? existingPlayers.map((ep) => {
-                if (parsed.v < 130 && (ep.id === 466 || ep.id === 467 || ep.id === 468)) {
-                  const updated = defaults.players.find((dp) => dp.id === ep.id);
-                  return updated ? { ...ep, dorsal: updated.dorsal } : ep;
-                }
-                return ep;
-              })
-            : defaults.players;
-          const missingDefaultPlayers = defaults.players.filter(
-            (dp) => !updatedExistingPlayers.some((ep) => ep.id === dp.id)
-          );
-          const nextPlayers = preserveRecentData
-            ? [...updatedExistingPlayers, ...missingDefaultPlayers]
-            : defaults.players;
-          const nextCards = preserveRecentData && parsed.cards ? parsed.cards : defaults.cards;
-          const nextGoals = preserveRecentData && parsed.goals ? parsed.goals : defaults.goals;
-          const nextMatches = preserveRecentData && parsed.matches && parsed.matches.length >= defaults.matches.length ? parsed.matches : defaults.matches;
-          const nextCurrentFecha = preserveRecentData && parsed.currentFecha ? parsed.currentFecha : defaults.currentFecha;
+          const nextPlayers = defaults.players;
+          const nextCards = defaults.cards;
+          const nextGoals = defaults.goals;
+          const nextMatches = defaults.matches;
+          const nextCurrentFecha = defaults.currentFecha;
 
           setTeams(INITIAL_TEAMS);
           setPlayers(nextPlayers);
